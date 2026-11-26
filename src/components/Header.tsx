@@ -1,47 +1,98 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { usePathname } from "next/navigation";
+
+const navLinks = [
+  { label: "all", href: "/" },
+  { label: "projects", href: "/work" },
+  { label: "artwork", href: "/artwork" },
+  { label: "ABOUT ME", href: "/about-me" },
+  { label: "Contact", href: "/contact" },
+];
 
 export function Header() {
+  const pathname = usePathname();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const isActive = (href: string) => {
+    const cleanPath = pathname?.replace(/\/$/, "") || "/";
+    const cleanHref = href.replace(/\/$/, "") || "/";
+    if (cleanHref === "/") {
+      return cleanPath === "/" || cleanPath === "/all";
+    }
+    return cleanPath === cleanHref;
+  };
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 px-6 py-4 flex items-center justify-between bg-background/80 backdrop-blur-sm">
-      <Link className="text-lg font-semibold tracking-tight" href="/">
-        Portfolio
-      </Link>
-      <nav className="hidden md:flex items-center gap-8">
-        <Link
-          className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-          href="#home"
+    <>
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 bg-white z-[99999] flex flex-col items-center justify-center px-[5%] pt-[50px]">
+          <button
+            type="button"
+            aria-label="Close navigation"
+            onClick={() => setMobileMenuOpen(false)}
+            className="fixed top-[30px] right-[5%] w-8 h-8 flex items-center justify-center cursor-pointer"
+          >
+            <span className="relative block w-5 h-5">
+              <span className="absolute left-1/2 top-0 w-[2px] h-5 bg-[#282828] rotate-45 block" />
+              <span className="absolute left-1/2 top-0 w-[2px] h-5 bg-[#282828] -rotate-45 block" />
+            </span>
+          </button>
+          <nav className="w-full text-center">
+            {navLinks.map((item) => (
+              <div key={item.href} className="block pb-[30px] text-center">
+                <Link
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`text-[22px] leading-[32px] uppercase text-[#282828] ${
+                    isActive(item.href) ? "font-bold" : "font-normal"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              </div>
+            ))}
+          </nav>
+        </div>
+      )}
+
+      <header className="site-header">
+        <nav className="nav-container">
+          {navLinks.map((item) => (
+            <div key={item.href} className="nav-item">
+              <Link
+                href={item.href}
+                className={isActive(item.href) ? "active" : ""}
+              >
+                {item.label}
+              </Link>
+            </div>
+          ))}
+        </nav>
+
+        <div className="logo-wrap">
+          <div className="logo-text">
+            <Link href="/">Mariia Velykodna</Link>
+          </div>
+        </div>
+
+        <div className="pf-nav-social" />
+
+        <button
+          type="button"
+          aria-label="Open navigation"
+          onClick={() => setMobileMenuOpen(true)}
+          className="hamburger-click-area"
         >
-          Home
-        </Link>
-        <Link
-          className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-          href="#about"
-        >
-          About
-        </Link>
-        <Link
-          className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-          href="#featured"
-        >
-          Case Studies
-        </Link>
-        <Link
-          className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-          href="#projects"
-        >
-          Projects
-        </Link>
-      </nav>
-      <a
-        className="flex items-center gap-2 px-4 py-2 rounded-full bg-foreground text-background text-sm font-medium hover:bg-foreground/90 transition-colors"
-        href="https://www.linkedin.com/in/mariia-velykodna-aab743350"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Get in touch
-        <ArrowUpRight className="w-4 h-4" />
-      </a>
-    </header>
+          <div className="hamburger">
+            <i />
+            <i />
+            <i />
+          </div>
+        </button>
+      </header>
+    </>
   );
 }

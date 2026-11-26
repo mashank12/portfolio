@@ -1,18 +1,12 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 export const metadata: Metadata = {
-  title: "Mariia Velykodna - 3D Artist & Creative Director",
+  title: "Mariia Velykodna",
   description:
-    "A professional 3D artist and creative director specializing in creating stunning 3D visuals and immersive brand experiences. With a passion for creativity and a keen eye for detail, I bring ideas to life through innovative design and cutting-edge technology.",
+    "Designer & 3D Artist specializing in UI/UX design, visual communication, and 3D modeling.",
   icons: {
     icon: [
       {
@@ -37,10 +31,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${geistSans.variable} font-sans antialiased bg-background text-foreground`}>
-        {children}
-      </body>
+    <html lang="en-US">
+      <body className="antialiased bg-white text-[#282828]">{children}</body>
     </html>
   );
 }

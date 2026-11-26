@@ -1,21 +1,29 @@
 import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
-import { Solutions } from "@/components/Solutions";
-import { About } from "@/components/About";
-import { FeaturedProject } from "@/components/FeaturedProject";
-import { Projects } from "@/components/Projects";
+import { Masthead } from "@/components/Masthead";
+import { ProjectGrid } from "@/components/ProjectGrid";
 import { Footer } from "@/components/Footer";
+import { getItemsByCategory } from "@/data/portfolio";
 
-export default function Home() {
+export default function HomePage() {
+  const items = getItemsByCategory("all");
+
   return (
-    <main className="min-h-screen bg-background">
+    <div className="min-h-screen bg-white">
       <Header />
-      <Hero />
-      <Solutions />
-      <About />
-      <FeaturedProject />
-      <Projects />
-      <Footer />
-    </main>
+      <Masthead
+        title="Hi, I'm Mariia Velykodna!"
+        subtitle="Scroll down to see my work..."
+      />
+      <div className="w-full relative">
+        <div className="w-full mx-auto">
+          <div className="site-content">
+            <main>
+              <ProjectGrid items={items} />
+              <Footer />
+            </main>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
