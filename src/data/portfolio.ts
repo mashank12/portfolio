@@ -106,14 +106,14 @@ export const portfolioItems: PortfolioItem[] = [
     slides: [
       {
         src: "/images/main-project.webp",
-        alt: "SecureID - Main Dashboard",
-        caption: "Main Dashboard UI",
+        alt: "SecureID - Project Overview, Mobile Verification Flow & Error Stages",
+        caption: "Project Overview · Identity Verification Flow & Error Stages",
         widthPercent: 82,
       },
       {
         src: "/images/main-project-2.webp",
-        alt: "SecureID - Security Notifications",
-        caption: "Security Notification Workflows",
+        alt: "SecureID - Security Notification Center & User Flow Map",
+        caption: "Security Notification Center · User Flow & Screens",
         widthPercent: 82,
       },
     ],

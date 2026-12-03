@@ -105,15 +105,15 @@ export const featuredProjects: FeaturedProjectItem[] = [
     slides: [
       {
         src: "/images/main-project.webp",
-        alt: "SecureID - Main Dashboard",
-        caption: "Main Dashboard UI",
-        aspectClass: "aspect-square",
+        alt: "SecureID - Project Overview, Mobile Verification Flow & Error Stages",
+        caption: "Project Overview · Identity Verification Flow & Error Stages",
+        aspectClass: "aspect-[4/5]",
       },
       {
         src: "/images/main-project-2.webp",
-        alt: "SecureID - Security Notifications",
-        caption: "Security Notification Workflows",
-        aspectClass: "aspect-square",
+        alt: "SecureID - Security Notification Center & User Flow Map",
+        caption: "Security Notification Center · User Flow & Screens",
+        aspectClass: "aspect-[12/11]",
       },
     ],
   },
